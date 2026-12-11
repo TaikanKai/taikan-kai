@@ -340,6 +340,18 @@ li + li {
   text-align: center;
 }
 
+.photo-frame[hidden] {
+  display: none;
+}
+
+.photo-pair:has(> .photo-frame[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.photo-pair:has(> .photo-frame[hidden]) p {
+  max-width: 65ch;
+}
+
 .photo-wide {
   aspect-ratio: 3 / 1;
 }
