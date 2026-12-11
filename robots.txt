@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://taikankaikarate.org/sitemap.xml
