@@ -356,8 +356,22 @@ li + li {
 
 .profile-grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-areas:
+    "portrait heading"
+    "portrait bio";
+  grid-template-rows: auto 1fr;
+  row-gap: 0;
+}
+
+.profile-heading {
+  grid-area: heading;
+}
+
+.profile-bio {
+  grid-area: bio;
 }
 .portrait {
+  grid-area: portrait;
   width: min(100%, 24rem);
 }
 
@@ -384,6 +398,17 @@ li + li {
 
 .recognition .supporter-logos img {
   height: 4.5rem;
+}
+
+.join {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.join main {
+  flex: 1 0 auto;
 }
 
 .footer-inner {
@@ -416,6 +441,12 @@ li + li {
   }
 }
 
+@media (width > 43rem) {
+  .hero-compact {
+    padding-bottom: 0;
+  }
+}
+
 @media (max-width: 43rem) {
   .hero-grid,
   .editorial-grid,
@@ -424,11 +455,28 @@ li + li {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .profile-grid {
+    grid-template-areas: "heading" "portrait" "bio";
+    grid-template-rows: auto;
+    row-gap: 1rem;
+  }
+
+  .profile-heading p {
+    margin-bottom: 0;
+  }
+
   .photo-frame {
     aspect-ratio: 2 / 1;
   }
+
   .supporter-logos {
-    grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .supporter-logos li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 1rem) / 2);
   }
 }
 
